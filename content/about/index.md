@@ -2,6 +2,9 @@
 title = "$ whoami"
 description = "about me"
 date = 2022-11-01
+
+[extra]
+hide_table_of_contents = true
 +++
 
 # tl;dr,
