@@ -5,4 +5,4 @@ date = 2022-10-01
 +++
 
 Recording is sadly corrup, here's the slides.
-Slides: https://hegz.me/how2hack.pdf
+Slides: [https://hegz.me/how2hack.pdf](https://hegz.me/how2hack.pdf)
