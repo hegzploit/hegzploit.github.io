@@ -22,6 +22,7 @@ dark_theme = "gruvbox-dark-hard"
 
 [extra]
 date_format = "%Y-%m-%d"
+hide_made_with_line = true
 
 [extra.table_of_contents]
 show = true
