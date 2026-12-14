@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block main %}
+  <main>
+    {{ section.content | safe }}
+    {#- Tera has no array concat, so rank every page by how many are newer (ISO dates sort as strings; permalink breaks ties) and show ranks 0-4. -#}
+    {%- set secs = [get_section(path="posts/_index.md"), get_section(path="writeups/_index.md"), get_section(path="talks/_index.md")] %}
+    <h2>Latest</h2>
+    <ul class="blog-posts">
+      {%- for r in range(end=5) %}
+        {%- for s in secs %}{% for pg in s.pages %}
+          {%- set_global rank = 0 %}
+          {%- for s2 in secs %}{% for o in s2.pages %}
+            {%- if o.date > pg.date or (o.date == pg.date and o.permalink > pg.permalink) %}{% set_global rank = rank + 1 %}{% endif %}
+          {%- endfor %}{% endfor %}
+          {%- if rank == r %}
+        <li>
+          <span><i><time datetime="{{ pg.date }}" pubdate>{{ pg.date | date(format=config.extra?.date_format or "%Y-%m-%d") }}</time></i></span>
+          <a href="{{ pg.permalink }}">{{ pg.title }}</a>
+        </li>
+          {%- endif %}
+        {%- endfor %}{% endfor %}
+      {%- endfor %}
+    </ul>
+  </main>
+{% endblock %}
