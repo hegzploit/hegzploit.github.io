@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reactive Vault 1 | hegzploit</title>
+  <meta name="title" content="Reactive Vault 1">
+<meta name="description" content="A mobile challenge from the CyCTF&#39;23 Qualification where you have to hack a react native apk">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="alternate" type="application/atom+xml" title="hegzploit" href="https://hegz.io/atom.xml"><style>
+    :root {
+    --width: 800px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #fff;
+    --heading-color: #222;
+    --text-color: #444;
+    --link-color: #3273dc;
+    --visited-color: #8b6fcb;
+    --code-background-color: #f2f2f2;
+    --code-color: #222;
+    --blockquote-color: #222;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #01242e;
+      --heading-color: #eee;
+      --text-color: #ddd;
+      --link-color: #8cc2dd;
+      --visited-color: #8b6fcb;
+      --code-background-color: #000;
+      --code-color: #ddd;
+      --blockquote-color: #ccc;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  nav span.active {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  pre code {
+    background-color: var(--code-background-color);
+    color: var(--code-color);
+    display: block;
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 0.875rem;
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    background-color: var(--code-background-color);
+    color: var(--code-color);
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--code-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    padding: 1px 15px;
+    background-color: var(--code-background-color);
+    color: var(--code-color);
+    border-radius: 3px;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+  /* blog post list */
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+
+  .tags {
+    font-size: smaller;
+  }
+
+  .footnote-definition {
+    display: flex;
+    margin-top: 1em;
+  }
+  .footnote-definition-label {
+    margin-left: 1rem;
+    margin-right: 0.5rem;
+    vertical-align: baseline;
+  }
+  .footnote-definition-label::after {
+    content: "."
+  }
+  .footnote-definition > p {
+    margin: 0;
+  }
+
+  </style><!-- melange (https://github.com/savq/melange-nvim) -->
+<style>
+  :root {
+    --background-color: #F1F1F1;
+    --heading-color: #000;
+    --text-color: #000;
+    --link-color: #465AA4;
+    --visited-color: #904180;
+    --code-background-color: #E9E1DB;
+    --code-color: #000;
+    --blockquote-color: #000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background-color: #292522;
+      --heading-color: #ECE1D7;
+      --text-color: #ECE1D7;
+      --link-color: #A3A9CE;
+      --visited-color: #CF9BC2;
+      --code-background-color: #34302C;
+      --code-color: #ECE1D7;
+      --blockquote-color: #C1A78E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --background-color: #292522;
+    --heading-color: #ECE1D7;
+    --text-color: #ECE1D7;
+    --link-color: #A3A9CE;
+    --visited-color: #CF9BC2;
+    --code-background-color: #34302C;
+    --code-color: #ECE1D7;
+    --blockquote-color: #C1A78E;
+  }
+  /* highlighter colors use light-dark(); drive them from the page theme (inline style needs !important) */
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  pre.giallo { color-scheme: inherit !important; }
+  pre { border-radius: 3px; overflow: hidden; }
+  pre code { background: transparent; color: inherit; }
+  #theme-toggle {
+    position: fixed; top: .5em; right: .5em;
+    background: none; border: 1px solid var(--text-color); border-radius: 3px;
+    color: var(--text-color); cursor: pointer; font: inherit; padding: 0 .4em;
+  }
+</style>
+<script>
+  // apply saved choice before first paint; no saved choice = follow the OS
+  var t = localStorage.getItem("theme");
+  if (t) document.documentElement.dataset.theme = t;
+</script>
+
+</head>
+<body><header>
+  <a href="https://hegz.io/" class="title">
+    <h1>hegzploit</h1>
+  </a>
+  <nav aria-label="site">
+      <a href="https://hegz.io/">Home</a>
+      <a href="https://hegz.io/about/">About</a>
+      <a href="https://hegz.io/writeups/">Writeups</a>
+      <a href="https://hegz.io/talks/">Talks</a>
+      <a href="https://hegz.io/posts/">Posts</a>
+  </nav>
+</header>
+<h1>Reactive Vault 1</h1>
+      <p>
+        <i>
+          <time datetime="2023-11-05" pubdate>2023-11-05</time>
+        </i>
+      </p>
+  <main>
+    <p>I started by installing the APK on an android phone, once opened it will show a text field to enter a key and a login button, the APK will try to navigate to <code>https://you-shall-not-pass</code> when trying to type any key (maybe this was done to prevent bruteforcing the key?), finally, when you try to login with a random key It will show a dialog saying "BAAAD Key"</p>
+<center>
+<video controls loop width="320">
+    <source src="./demo.mp4" type="video/mp4">
+</video>
+</center>
+<p>I dropped the APK within jadx and I went to the entry point which is <code>com.expor4bb1t.AwesomeProject.MainActivity</code>, I could see a lot of imports related to facebook and react, which along with the challenge name, started making sense. This application is built with react native.</p>
+<p>It turns out that react native applications basically can run java script code that is located in <code>assets/index.android.bundle</code>
+However, in our case, the javascript code was compiled into what is called "Hermes Bytecode", which is run by a custom javascript engine.</p>
+<p>This bytecode makes the application faster but is gibberesh to humans, this is why we have to either disassemble it into readable hermes assembly, or even better, we can decompile it into javascript.</p>
+<p>I found https://github.com/bongtrop/hbctool which is a disassembler for the hermes bytecode, however It didn't work for me as It only supports up to version 85 of the bytecode, and our apk seems to be version 94 so the tool errors out.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="plain"><span class="giallo-l"><span>PS C:\Users\hegzp\Downloads\ReactiveVaultStuff\assets&gt; hbctool disasm .\index.android.bundle out.hasm</span></span>
+<span class="giallo-l"><span>[*] Disassemble &#39;.\index.android.bundle&#39; to &#39;out.hasm&#39; path</span></span>
+<span class="giallo-l"><span>Traceback (most recent call last):</span></span>
+<span class="giallo-l"><span>  ...</span></span>
+<span class="giallo-l"><span>  &lt;snip&gt;</span></span>
+<span class="giallo-l"><span>  ...</span></span>
+<span class="giallo-l"><span>AssertionError: The HBC version (94) is not supported.</span></span></code></pre>
+<p>I found this <a rel="external" href="https://github.com/Pusty/writeups/tree/master/InsomnihackTeaser2022#herald">writeup</a> where that author faced a similar problem, and apparently, adding support for newer versions shouldn't be that hard, but I decided to dig a little more and I found this <a rel="external" href="https://github.com/P1sec/hermes-dec">repo</a>, It is basically a decompiler for hermes and they even support our bytecode version.</p>
+<p>I ran the tool on the <code>index.android.bundle</code> using <code>hbc-decompiler.exe .\index.android.bundle out.js</code> to get a decompilation of the bytecode.
+Once I found this decompiled code, I did a search for the <code>BAAAD Key</code> string that we saw in the APK earlier, and I found one result.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="javascript"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">case</span><span style="color: light-dark(#8F3F71, #D3869B);"> 0</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> _closure2_slot0</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">                            if</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);"> {</span><span style="color: light-dark(#076678, #83A598);"> _fun7649_ip</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 31</span><span style="color: light-dark(#7C6F64, #A89984);">;</span><span style="color: light-dark(#9D0006, #FB4934);"> continue</span><span style="color: light-dark(#B57614, #FABD2F);"> _fun7649</span><span style="color: light-dark(#7C6F64, #A89984);"> }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">case</span><span style="color: light-dark(#8F3F71, #D3869B);"> 10</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> global</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r3</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">alert</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> undefined</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">Empty Inputt!!</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r3</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#B57614, #FABD2F);">bind</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r2</span><span>)</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            _fun7649_ip</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 91</span><span style="color: light-dark(#7C6F64, #A89984);">;</span><span style="color: light-dark(#9D0006, #FB4934);"> continue</span><span style="color: light-dark(#B57614, #FABD2F);"> _fun7649</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">case</span><span style="color: light-dark(#8F3F71, #D3869B);"> 31</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> _closure2_slot2</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> _closure2_slot3</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> _closure2_slot0</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">                            if</span><span>(</span><span style="color: light-dark(#9D0006, #FB4934);">!</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r0</span><span style="color: light-dark(#427B58, #8EC07C);"> !==</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span>)</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);"> {</span><span style="color: light-dark(#076678, #83A598);"> _fun7649_ip</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 72</span><span style="color: light-dark(#7C6F64, #A89984);">;</span><span style="color: light-dark(#9D0006, #FB4934);"> continue</span><span style="color: light-dark(#B57614, #FABD2F);"> _fun7649</span><span style="color: light-dark(#7C6F64, #A89984);"> }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">case</span><span style="color: light-dark(#8F3F71, #D3869B);"> 51</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> global</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r0</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">alert</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> undefined</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">BAAAD Key</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#B57614, #FABD2F);">bind</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>)</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r0</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            _fun7649_ip</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 91</span><span style="color: light-dark(#7C6F64, #A89984);">;</span><span style="color: light-dark(#9D0006, #FB4934);"> continue</span><span style="color: light-dark(#B57614, #FABD2F);"> _fun7649</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">case</span><span style="color: light-dark(#8F3F71, #D3869B);"> 72</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> global</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r0</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">alert</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> undefined</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">Congratssss!</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                            r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#B57614, #FABD2F);">bind</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>)</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r0</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span></code></pre>
+<p>This seems to be some sort of switch logic for the login button, I did some more digging then I found this suspicious piece of code, It was just above the login switch logic that we discussed in the above paragrarph.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="javascript"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">case</span><span style="color: light-dark(#8F3F71, #D3869B);"> 0</span><span>:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> a0</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r0</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r0</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">navigation</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> _closure1_slot3</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">useState</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r3</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> undefined</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r4</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#B57614, #FABD2F);">bind</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r3</span><span>)</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> _closure1_slot2</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">default</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 2</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r4</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#B57614, #FABD2F);">bind</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r3</span><span>)</span><span>(</span><span style="color: light-dark(#076678, #83A598);">r4</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span>)</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 0</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r5</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r4</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r2</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 1</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r4</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r4</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r2</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r30</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#79740E, #B8BB26);">Within a vault, a secret&#39;s hidden tight,</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r6</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 20</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r28</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r6</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r11</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">LocKed aw4y, in shadows it does hide,</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 10</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r11</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r2</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r27</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r6</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r26</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r13</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#79740E, #B8BB26);">The alphabet&#39;s secrets take their flight.</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r12</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 34</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r25</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r13</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r12</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r29</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#79740E, #B8BB26);">From {&#39;A&#39;} to {&#39;Z&#39;} the secrets share.</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r7</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 5</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r24</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r29</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r7</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 3</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r23</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r9</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 19</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r22</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r9</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r6</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 21</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r21</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r6</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r20</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r29</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r6</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">In this hidd3N space, both dark and bright!</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r10</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 12</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r19</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r6</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r10</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r15</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 18</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r18</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r15</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r31</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">A treasure trove of tales, far and wide_</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r14</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 39</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r17</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r31</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r14</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r1</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r6</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 9</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r16</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r11</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r6</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r15</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r15</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r14</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r31</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r14</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r13</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r13</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r12</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r12</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r11</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r6</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r11</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r10</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r10</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r10</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r9</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r9</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r7</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r30</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r7</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r6</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r29</span><span>[</span><span style="color: light-dark(#076678, #83A598);">r6</span><span>]</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r28</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r27</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r26</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r25</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r24</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r23</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r22</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r21</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r20</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r19</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r2</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r2</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r18</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r17</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r16</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r15</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r14</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r13</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r12</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r11</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r10</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r9</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r7</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">                    r1</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> r1</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#076678, #83A598);"> r6</span><span style="color: light-dark(#7C6F64, #A89984);">;</span></span>
+<span class="giallo-l"></span></code></pre>
+<p>I could recognize this immediatly as some sort of dynamic string construction, so I just threw it in a js repl.
+<img src="https://hegz.io/writeups/reactive-vault-1/./res.png" alt="" loading="lazy" decoding="async" /></p>
+
+  </main>
+  <p>
+        Tags:
+          <a href="https://hegz.io/tags/ctf/">#CTF</a>
+  </p><footer>
+</footer>
+<button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
+<script>
+  document.getElementById("theme-toggle").onclick = function () {
+    var d = document.documentElement;
+    var dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    d.dataset.theme = dark ? "light" : "dark";
+    localStorage.setItem("theme", d.dataset.theme);
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0xL4ugh24 Hardware Challenges Official Writeups | hegzploit</title>
+  <meta name="title" content="0xL4ugh24 Hardware Challenges Official Writeups">
+<meta name="description" content="Writeups for the Side Channel Hardware Challenges I have written for the 0xL4ugh CTF in 2024.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="alternate" type="application/atom+xml" title="hegzploit" href="https://hegz.io/atom.xml"><style>
+    :root {
+    --width: 800px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #fff;
+    --heading-color: #222;
+    --text-color: #444;
+    --link-color: #3273dc;
+    --visited-color: #8b6fcb;
+    --code-background-color: #f2f2f2;
+    --code-color: #222;
+    --blockquote-color: #222;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #01242e;
+      --heading-color: #eee;
+      --text-color: #ddd;
+      --link-color: #8cc2dd;
+      --visited-color: #8b6fcb;
+      --code-background-color: #000;
+      --code-color: #ddd;
+      --blockquote-color: #ccc;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  nav span.active {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  pre code {
+    background-color: var(--code-background-color);
+    color: var(--code-color);
+    display: block;
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 0.875rem;
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    background-color: var(--code-background-color);
+    color: var(--code-color);
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--code-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    padding: 1px 15px;
+    background-color: var(--code-background-color);
+    color: var(--code-color);
+    border-radius: 3px;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+  /* blog post list */
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+
+  .tags {
+    font-size: smaller;
+  }
+
+  .footnote-definition {
+    display: flex;
+    margin-top: 1em;
+  }
+  .footnote-definition-label {
+    margin-left: 1rem;
+    margin-right: 0.5rem;
+    vertical-align: baseline;
+  }
+  .footnote-definition-label::after {
+    content: "."
+  }
+  .footnote-definition > p {
+    margin: 0;
+  }
+
+  </style><!-- melange (https://github.com/savq/melange-nvim) -->
+<style>
+  :root {
+    --background-color: #F1F1F1;
+    --heading-color: #000;
+    --text-color: #000;
+    --link-color: #465AA4;
+    --visited-color: #904180;
+    --code-background-color: #E9E1DB;
+    --code-color: #000;
+    --blockquote-color: #000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background-color: #292522;
+      --heading-color: #ECE1D7;
+      --text-color: #ECE1D7;
+      --link-color: #A3A9CE;
+      --visited-color: #CF9BC2;
+      --code-background-color: #34302C;
+      --code-color: #ECE1D7;
+      --blockquote-color: #C1A78E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --background-color: #292522;
+    --heading-color: #ECE1D7;
+    --text-color: #ECE1D7;
+    --link-color: #A3A9CE;
+    --visited-color: #CF9BC2;
+    --code-background-color: #34302C;
+    --code-color: #ECE1D7;
+    --blockquote-color: #C1A78E;
+  }
+  /* highlighter colors use light-dark(); drive them from the page theme (inline style needs !important) */
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  pre.giallo { color-scheme: inherit !important; }
+  pre { border-radius: 3px; overflow: hidden; }
+  pre code { background: transparent; color: inherit; }
+  #theme-toggle {
+    position: fixed; top: .5em; right: .5em;
+    background: none; border: 1px solid var(--text-color); border-radius: 3px;
+    color: var(--text-color); cursor: pointer; font: inherit; padding: 0 .4em;
+  }
+</style>
+<script>
+  // apply saved choice before first paint; no saved choice = follow the OS
+  var t = localStorage.getItem("theme");
+  if (t) document.documentElement.dataset.theme = t;
+</script>
+
+</head>
+<body><header>
+  <a href="https://hegz.io/" class="title">
+    <h1>hegzploit</h1>
+  </a>
+  <nav aria-label="site">
+      <a href="https://hegz.io/">Home</a>
+      <a href="https://hegz.io/about/">About</a>
+      <a href="https://hegz.io/writeups/">Writeups</a>
+      <a href="https://hegz.io/talks/">Talks</a>
+      <a href="https://hegz.io/posts/">Posts</a>
+  </nav>
+</header>
+<h1>0xL4ugh24 Hardware Challenges Official Writeups</h1>
+      <p>
+        <i>
+          <time datetime="2024-12-28" pubdate>2024-12-28</time>
+        </i>
+      </p>
+    <details open>
+      <summary>Table of contents</summary>
+      
+<ul>
+    <li>
+      <a href="https://hegz.io/writeups/0xl4ugh24-hw-writeups/#tempus">Tempus</a>
+    </li>
+    <li>
+      <a href="https://hegz.io/writeups/0xl4ugh24-hw-writeups/#squinty">Squinty</a>
+    </li>
+    <li>
+      <a href="https://hegz.io/writeups/0xl4ugh24-hw-writeups/#power-scandal">Power-SCAndal</a>
+    </li>
+</ul>
+
+    </details>
+  <main>
+    <p>Lately, I have been doing some hardware security research, specifically focusing on side channel stuff, this inspired me to write these challenges for the 0xL4ugh CTF.</p>
+<div class="box">
+<p>You will find all the challenge files on <a rel="external" href="https://github.com/hegzploit/0xL4ugh24_HW_Challs">this repo</a>, at the end of the blog I will list some notable writeups by players who have completed this challenge.</p>
+</div>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/assets/challs.jpg" alt="" loading="lazy" decoding="async" /></p>
+<h2 id="tempus">Tempus</h2>
+<div class="box">
+<p><strong>Summary:</strong> Timing side channel attack allows us to bruteforce the pin digit by digit reducing the keyspace significantly (from 10^9 to 10*9).</p>
+</div>
+<div class="box">
+<p><strong>Fun Fact</strong></p>
+<p>Tempus is the latin word for time</p>
+</div>
+<br>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/assets/tempus-desc.jpg" alt="" loading="lazy" decoding="async" /></p>
+<p>After spinning up the instance and connecting, we test the challenge logic.
+<img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/tempus1.gif" alt="" loading="lazy" decoding="async" /></p>
+<p>The flag seems to be 9 digits long by elimination, so we know the length of the password. The next step was to check the timing of the responses for different digits. I used the <code>time</code> command to measure this, and it turns out that the digit '5' takes significantly longer to process than the rest, hinting at a possible timing attack.</p>
+<p>Non-constant time operations can pose a significant security risk, especially in cryptographic systems. This was demonstrated as early as 1996 by Kocher in his famous <a rel="external" href="https://paulkocher.com/doc/TimingAttacks.pdf">paper</a>.</p>
+<p>To find the letters of the correct password, we can use the following one-liner:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">for</span><span style="color: light-dark(#076678, #83A598);"> i</span><span style="color: light-dark(#9D0006, #FB4934);"> in</span><span> {</span><span style="color: light-dark(#B57614, #FABD2F);">0..9}</span><span style="color: light-dark(#7C6F64, #A89984);">;</span><span style="color: light-dark(#9D0006, #FB4934);"> do</span><span style="color: light-dark(#B57614, #FABD2F);"> cat</span><span style="color: light-dark(#7C6F64, #A89984);"> &lt;(</span><span style="color: light-dark(#AF3A03, #FE8019);">echo</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#076678, #83A598);">$</span><span style="color: light-dark(#076678, #83A598);">i</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#79740E, #B8BB26);"> -</span><span style="color: light-dark(#427B58, #8EC07C);"> |</span><span style="color: light-dark(#9D0006, #FB4934);"> time</span><span> nc localhost 11111 </span><span style="color: light-dark(#7C6F64, #A89984);">;</span><span style="color: light-dark(#9D0006, #FB4934);"> done</span></span></code></pre>
+<p>We don't use <code>echo</code> directly but instead use it along with <code>stdin</code> as parameters for <code>cat</code>. This keeps the connection alive after the echo, and <code>time</code> will give us the correct timing once the netcat connection closes.</p>
+<p>Using this one-liner we can start bruteforcing the flag digit by digit:
+<img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/tempus2.gif" alt="" loading="lazy" decoding="async" /></p>
+<p>and the correct pin is <code>562951413</code>.</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/tempus3.jpg" alt="" loading="lazy" decoding="async" /></p>
+<div class="box">
+<p><strong>Fun Fact</strong></p>
+<p>562951413 is the reverse of the first 8 digits of pi: 3.14159265</p>
+</div>
+<p>Here's the python solver as well:</p>
+<details>
+<summary>Tempus_Solver.py</summary>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">import</span><span> time</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">from</span><span> pwn</span><span style="color: light-dark(#9D0006, #FB4934);"> import</span><span style="color: light-dark(#427B58, #8EC07C);"> *</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">import</span><span> string</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">import</span><span> numpy</span><span style="color: light-dark(#9D0006, #FB4934);"> as</span><span> np</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">from</span><span> tqdm</span><span style="color: light-dark(#9D0006, #FB4934);"> import</span><span> tqdm</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">def</span><span style="color: light-dark(#427B58, #8EC07C);"> try_letter</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#076678, #83A598);">letter</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#928374, #928374);font-style: italic;">    #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> io = process(&quot;./chal&quot;)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#928374, #928374);font-style: italic;">    #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> host = &quot;f3c7d0159c523472a737fce4144226a6.chal.ctf.ae&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#928374, #928374);font-style: italic;">    #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> io = remote(host, 443, ssl=True, sni=host)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> remote</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#79740E, #B8BB26);">localhost</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#8F3F71, #D3869B);"> 11111</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">Please enter the pin:</span><span style="color: light-dark(#8F3F71, #D3869B);">\r</span><span style="color: light-dark(#8F3F71, #D3869B);">\n</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    start</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> time</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">perf_counter</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">sendline</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">letter</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">Analyzing...</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    diff</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> time</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">perf_counter</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#427B58, #8EC07C);"> -</span><span> start</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">close</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">    return</span><span> diff</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">def</span><span style="color: light-dark(#427B58, #8EC07C);"> get_timing</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#076678, #83A598);">attempt</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> samples</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#8F3F71, #D3869B);">5</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>    times</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> [</span><span style="color: light-dark(#076678, #83A598);">try_letter</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">attempt</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#9D0006, #FB4934);"> for</span><span> _</span><span style="color: light-dark(#9D0006, #FB4934);"> in</span><span style="color: light-dark(#AF3A03, #FE8019);"> range</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">samples</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">]</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">    return</span><span> np</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">mean</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">times</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>timings</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> {</span><span style="color: light-dark(#7C6F64, #A89984);">}</span></span>
+<span class="giallo-l"><span>flag</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span></span>
+<span class="giallo-l"><span>charset</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> string</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span>digits</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">for</span><span> i</span><span style="color: light-dark(#9D0006, #FB4934);"> in</span><span style="color: light-dark(#AF3A03, #FE8019);"> range</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#8F3F71, #D3869B);">9</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>    timings</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">clear</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">    for</span><span> ch</span><span style="color: light-dark(#9D0006, #FB4934);"> in</span><span style="color: light-dark(#076678, #83A598);"> tqdm</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">charset</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> position</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#8F3F71, #D3869B);">0</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>        timings</span><span style="color: light-dark(#7C6F64, #A89984);">[</span><span>ch</span><span style="color: light-dark(#7C6F64, #A89984);">]</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> get_timing</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">flag</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#504945, #D5C4A1);"> ch</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> samples</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#8F3F71, #D3869B);">1</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    max_val</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#AF3A03, #FE8019);"> max</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">timings</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> key</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#504945, #D5C4A1);">timings</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#504945, #D5C4A1);">get</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    flag</span><span style="color: light-dark(#427B58, #8EC07C);"> +=</span><span> max_val</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#AF3A03, #FE8019);">    print</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#B57614, #FABD2F);">bytes</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">flag</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> encoding</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">utf-8</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>io</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> remote</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#79740E, #B8BB26);">localhost</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#8F3F71, #D3869B);"> 11111</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">clean</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#8F3F71, #D3869B);">1</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">sendline</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">flag</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#AF3A03, #FE8019);">print</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">clean</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#8F3F71, #D3869B);">1</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">decode</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"></span></code></pre></details>
+<h2 id="squinty">Squinty</h2>
+<div class="box">
+<p><strong>Summary:</strong> We receive a power consumption trace as a NumPy array. By visualizing this array as a line plot, we can identify distinct patterns associated with certain operations. The square and multiply operations each have unique patterns, which help us recover the flag due to their data dependency. This approach is an example of a Simple Power Analysis (SPA) attack.</p>
+</div>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/squinty-desc.jpg" alt="" loading="lazy" decoding="async" /></p>
+<p>We are given some power traces in <code>.npy</code> format, which we can load in Python using <code>np.load('traces.npy')</code>. I used Plotly to generate the following plot:</p>
+<iframe src="plot1.html" loading="lazy" title="Interactive plot" style="width:100%;height:450px;border:0"></iframe>
+<p>We can see a repeating pattern of some data followed by 5 peaks. The 5 peaks are always constant and never change, but the data before them seems to vary. Let's call the data followed by the five peaks a 'segment.' Going through our traces, we notice there are a total of 28 segments. Now, let's focus on the first segment of our trace, which is shown below:</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/squinty2.png" alt="First Segment of Trace" loading="lazy" decoding="async" /></p>
+<p>By examining closely, we can identify two distinct patterns repeated throughout the segment. We also know this is related to the square-and-multiply algorithm. I will take a moment to explain the square-and-multiply algorithm, as it is crucial for understanding this challenge.</p>
+<p>Square and multiply is a modular exponentiation algorithm, and its most basic implementation is as follows:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">while</span><span> exponent</span><span style="color: light-dark(#427B58, #8EC07C);"> &gt;</span><span style="color: light-dark(#8F3F71, #D3869B);"> 0</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">     if</span><span> exponent</span><span style="color: light-dark(#427B58, #8EC07C);"> %</span><span style="color: light-dark(#8F3F71, #D3869B);"> 2</span><span style="color: light-dark(#427B58, #8EC07C);"> ==</span><span style="color: light-dark(#8F3F71, #D3869B);"> 1</span><span style="color: light-dark(#7C6F64, #A89984);">:</span><span style="color: light-dark(#928374, #928374);font-style: italic;">  #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> If the current bit is 1</span></span>
+<span class="giallo-l"><span>         result</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> (</span><span>result</span><span style="color: light-dark(#427B58, #8EC07C);"> *</span><span> base</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#427B58, #8EC07C);"> %</span><span> modulus</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> Multiply</span></span>
+<span class="giallo-l"><span>     base</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> (</span><span>base</span><span style="color: light-dark(#427B58, #8EC07C);"> *</span><span> base</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#427B58, #8EC07C);"> %</span><span> modulus</span><span style="color: light-dark(#928374, #928374);font-style: italic;">  #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> Square</span></span>
+<span class="giallo-l"><span>     exponent</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> exponent</span><span style="color: light-dark(#427B58, #8EC07C);"> //</span><span style="color: light-dark(#8F3F71, #D3869B);"> 2</span><span style="color: light-dark(#928374, #928374);font-style: italic;">       #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> Move to the next bit</span></span></code></pre>
+<p>When implemented in its most basic form, this algorithm poses a security risk, especially in the context of hardware security. The major flaw is that the operation (and power consumption) is data-dependent, meaning the operation we perform depends on the values of the exponent bits.</p>
+<p>The square and multiply operations in hardware are very architecture-dependent, and there is no single way to implement them. However, most of the time, these two operations will have unique power footprints and even timings. By inspecting power traces visually, we can easily identify which operation is which and, consequently, leak the exponent bits, as they depend on the operation. The image below illustrates this concept well:</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/sq-mul.png" alt="Square and Multiply Patterns" loading="lazy" decoding="async" /></p>
+<p>This means that a square pattern alone represents a 0 bit in the exponent, and a square pattern followed by a multiply pattern represents a 1. Note that this depends on the implementation; in this challenge, the multiply operation occurs before the squaring. With this information, we start looking for patterns in the segments of our provided trace.</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/squinty3.png" alt="Trace Segment" loading="lazy" decoding="async" /></p>
+<p>According to the challenge description, the flag starts with <code>0xL4ugh{</code>, which means the first segment must correspond to the letter '0', with an ASCII representation of <code>0x30</code> or <code>110000</code> in binary.</p>
+<p>A plausible hypothesis is as follows:</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/squinty4.png" alt="Hypothesis Pattern" loading="lazy" decoding="async" /></p>
+<p>We reverse these bits since data is processed from LSB to MSB, which explains the reversed ASCII value. Here's how we decode the second segment:</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/squinty5.png" alt="Decoding Second Segment" loading="lazy" decoding="async" /></p>
+<p>This decodes to 'x' after reversing the bits. By repeating this operation 26 more times, we end up with the flag: <code>0xL4ugh{Squinting4SPA_Sucks}</code>.</p>
+<p>This attack is known as Simple Power Analysis (SPA). It is a type of power analysis where data can be visually recovered in one shot without performing differential analysis or using multiple traces.</p>
+<p>One of the players, yun., was able to <a rel="external" href="https://yun.ng/c/ctf/2024-0xl4ugh-ctf/hardware/squinty">automate solving this challenge</a> using signal processing, which was quite interesting. You can find links to other write-ups at the end of this blog.</p>
+<h2 id="power-scandal">Power-SCAndal</h2>
+<div class="box">
+<p><strong>Summary:</strong> The challenge provides power consumption traces for any given input. Each correct letter in the password has a unique power consumption trace. We brute-force the character set for each letter of the password and use a simple Sum of Absolute Differences (SAD) distinguisher function to identify the correct letters one by one.</p>
+</div>
+<p>This challenge is inspired by a similar one created by the ChipWhisperer team. If you're interested, I highly recommend checking out <a rel="external" href="https://github.com/newaetech/chipwhisperer-jupyter/blob/a4feffc8ceb2ee358fc6726d994f22cd84ec1148/courses/sca101/SOLN_Lab%202_1B%20-%20Power%20Analysis%20for%20Password%20Bypass.ipynb">this link</a> and doing the rest of the exercises to improve your skills in SCA/Fault Injection.</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/psca-desc.jpg" alt="Power Analysis Description" loading="lazy" decoding="async" /></p>
+<p>Connecting to the challenge's instance using netcat (or snicat) will exhibit the following behavior:</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/psca2.gif" alt="Challenge Behavior" loading="lazy" decoding="async" /></p>
+<p>This outputs power traces for any input we provide. It returns an error when we input more than 8 characters and only accepts lowercase letters and digits. It's important to note that the flag does not start with <code>0xL4ugh{</code> in this challenge. Therefore, I will start by plotting power traces and inspecting them visually.</p>
+<p>Using the following code to parse the output and convert it to a NumPy array, I plotted the traces starting with the letter 'a':</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">from</span><span> pwn</span><span style="color: light-dark(#9D0006, #FB4934);"> import</span><span style="color: light-dark(#427B58, #8EC07C);"> *</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">import</span><span> numpy</span><span style="color: light-dark(#9D0006, #FB4934);"> as</span><span> np</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>context</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span>encoding</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">latin-1</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">def</span><span style="color: light-dark(#427B58, #8EC07C);"> get_trace</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#076678, #83A598);">letter</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> remote</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">localhost</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#8F3F71, #D3869B);"> 22222</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">DEBUG&gt; </span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">sendline</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">letter</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#8F3F71, #D3869B);">\n</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    resp</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">]</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">close</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    array</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> np</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">fromstring</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">resp</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">decode</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">strip</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">[]</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> sep</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">    return</span><span> array</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>trace</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> get_trace</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">a</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#076678, #83A598);">plot</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">trace</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span></code></pre>
+<p>We get very similar traces when plotting 'a', 'b', 'c', and so on. Therefore, I decided to plot all the letters from 'a' to 'z' and the digits from '0' to '9', overlaying them in a single plot. Below is the result as an interactive plot:</p>
+<iframe src="plot2.html" loading="lazy" title="Interactive plot" style="width:100%;height:450px;border:0"></iframe>
+<p>By inspecting this plot, we can see a very clear outlier at the beginning of the trace, as shown in the picture below:</p>
+<p><img src="https://hegz.io/writeups/0xl4ugh24-hw-writeups/./assets/psca4.png" alt="Outlier in Trace" loading="lazy" decoding="async" /></p>
+<p>The outlier corresponds to the letter 's', suggesting that 's' is part of our flag. We can repeat this process by appending 's' to the charset loop to find that the second correct character is 'h'. However, we can automate this process with a script.</p>
+<p>We'll use a statistical metric called Sum of Absolute Differences (SAD) as our distinguisher, which is popular in side-channel analysis. It's a measure of similarity between two traces. By picking a random trace as a reference, we can run our solver multiple times to identify the consistent result and determine our flag.</p>
+<div class="box">
+<p><strong>Distinguisher Functions</strong></p>
+<p>A distinguisher function is a tool used in cryptanalysis to differentiate between two or more sets of data based on specific characteristics or patterns. In our scenario, correct passwords have more local maxima than incorrect ones. This is why summing up all the traces is usually a good way to determine if a password is correct. We subtract the sum of one trace from the sum of another, and if the absolute difference is large, it indicates a correct password.</p>
+<p>Other distinguisher functions can also be used. Another simple distinguisher is the mean absolute difference.</p>
+</div>
+<p>Here's the script to do this:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#3C3836, #EBDBB2); background-color: light-dark(#F2E5BC, #1D2021);" ><code data-lang="python"><span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">from</span><span> pwn</span><span style="color: light-dark(#9D0006, #FB4934);"> import</span><span style="color: light-dark(#427B58, #8EC07C);"> *</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">import</span><span> numpy</span><span style="color: light-dark(#9D0006, #FB4934);"> as</span><span> np</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">import</span><span> random</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">from</span><span> tqdm</span><span style="color: light-dark(#9D0006, #FB4934);"> import</span><span> trange</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>context</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span>encoding</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &#39;</span><span style="color: light-dark(#79740E, #B8BB26);">latin-1</span><span style="color: light-dark(#7C6F64, #A89984);">&#39;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">def</span><span style="color: light-dark(#427B58, #8EC07C);"> get_trace</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#076678, #83A598);">letter</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#928374, #928374);font-style: italic;">    #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> host = &quot;4b7339cb7c4f0e9673826d549734dae1.chal.ctf.ae&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#928374, #928374);font-style: italic;">    #</span><span style="color: light-dark(#928374, #928374);font-style: italic;"> io = remote(host, 443, ssl=True, sni=host)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> remote</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">localhost</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#8F3F71, #D3869B);"> 22222</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">DEBUG&gt; </span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">sendline</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">letter</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#8F3F71, #D3869B);">\n</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    resp</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">recvuntil</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">]</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    io</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">close</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span>    array</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> np</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">fromstring</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">resp</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">decode</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">strip</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">[]</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#076678, #83A598);"> sep</span><span style="color: light-dark(#427B58, #8EC07C);">=</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">    return</span><span> array</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>passwd</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span></span>
+<span class="giallo-l"><span>charset</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#79740E, #B8BB26);">abcdefghijklmnopqrstuvwxyz0123456789</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">for</span><span> _</span><span style="color: light-dark(#9D0006, #FB4934);"> in</span><span style="color: light-dark(#076678, #83A598);"> trange</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#8F3F71, #D3869B);">8</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>    max_sad</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#8F3F71, #D3869B);"> 0</span></span>
+<span class="giallo-l"><span>    correct_ch</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#7C6F64, #A89984);"> &quot;</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span></span>
+<span class="giallo-l"><span>    ref</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span style="color: light-dark(#076678, #83A598);"> get_trace</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">passwd</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#504945, #D5C4A1);"> random</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">choice</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">charset</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">    for</span><span> ch</span><span style="color: light-dark(#9D0006, #FB4934);"> in</span><span> charset</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">        try</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>            sad</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> np</span><span style="color: light-dark(#7C6F64, #A89984);">.</span><span style="color: light-dark(#076678, #83A598);">sum</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#AF3A03, #FE8019);">abs</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">ref</span><span style="color: light-dark(#427B58, #8EC07C);"> -</span><span style="color: light-dark(#076678, #83A598);"> get_trace</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">passwd</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#504945, #D5C4A1);"> ch</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">)</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">        except</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#AF3A03, #FE8019);">            print</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#79740E, #B8BB26);">Password is: </span><span style="color: light-dark(#7C6F64, #A89984);">&quot;</span><span style="color: light-dark(#7C6F64, #A89984);">,</span><span style="color: light-dark(#504945, #D5C4A1);"> passwd</span><span style="color: light-dark(#427B58, #8EC07C);"> +</span><span style="color: light-dark(#504945, #D5C4A1);"> ch</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#AF3A03, #FE8019);">            quit</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#9D0006, #FB4934);">        if</span><span> sad</span><span style="color: light-dark(#427B58, #8EC07C);"> &gt;</span><span> max_sad</span><span style="color: light-dark(#7C6F64, #A89984);">:</span></span>
+<span class="giallo-l"><span>            max_sad</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> sad</span></span>
+<span class="giallo-l"><span>            correct_ch</span><span style="color: light-dark(#427B58, #8EC07C);"> =</span><span> ch</span></span>
+<span class="giallo-l"><span>    passwd</span><span style="color: light-dark(#427B58, #8EC07C);"> +=</span><span> correct_ch</span></span>
+<span class="giallo-l"><span style="color: light-dark(#AF3A03, #FE8019);">    print</span><span style="color: light-dark(#7C6F64, #A89984);">(</span><span style="color: light-dark(#504945, #D5C4A1);">passwd</span><span style="color: light-dark(#7C6F64, #A89984);">)</span></span></code></pre>
+<p>Here are some links to other writeups If you are interested in other ways/methodologies to solve these challenges.</p>
+<ul>
+<li>https://github.com/r3-ck0/writeups/tree/master/0xl4ugh/hw/</li>
+<li>https://yun.ng/c/ctf/2024-0xl4ugh-ctf/hardware</li>
+</ul>
+
+  </main>
+  <p>
+        Tags:
+          <a href="https://hegz.io/tags/hardware/">#hardware</a>
+          <a href="https://hegz.io/tags/sca/">#SCA</a>
+  </p><footer>
+</footer>
+<button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
+<script>
+  document.getElementById("theme-toggle").onclick = function () {
+    var d = document.documentElement;
+    var dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    d.dataset.theme = dark ? "light" : "dark";
+    localStorage.setItem("theme", d.dataset.theme);
+  };
+</script>
+</body>
+</html>
