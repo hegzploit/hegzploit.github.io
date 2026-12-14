@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "build": "zola build && node scripts/math.mjs" },
+  "devDependencies": { "katex": "^0.16.11" }
+}

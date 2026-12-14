@@ -14,7 +14,12 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: zola@0.23.4
-      - run: zola build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
