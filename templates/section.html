@@ -8,6 +8,7 @@
         <a href="{{ get_url(path="@/posts/_index.md", lang=lang) }}">{{ trans(key="remove_filter", lang=lang) }}</a>
       </small>
     {%- endif %}
+    {{ section.content | safe }}
     <ul class="blog-posts">
       {%- for page in section.pages %}
         <li>
