@@ -6,7 +6,7 @@ taxonomies.tags = ["misc"]
 +++
 
 This is a blog post about my graduation project, where I went for a little dive within the scary realm of AI. I had zero practical experience with AI prior and had only a minimal theoretical understanding of some concepts. While this work may not seem like much, this was a rough ride for me, and I can confidently say that it was worth it. I couldn't have had the opportunity to do this type of work otherwise, and I will probably not touch AI at this level anytime soon. This is basically a brain dump of some of my thoughts, including an explanation of my project so I can have some peace of mind and move on.
-<figure style="text-align:center"><img src="/images/posts/gp/honest_work.jpg" alt="" style="max-width:500px;width:100%"></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/honest_work.jpg" alt="" style="max-width:500px;width:100%"></figure>
 
 ## Introduction
 Artificial Intelligence has been prevalent lately. This can be accounted for many reasons, but the most important is Moore's Law. The amount of compute power available to the average user, let alone big corporations such as Microsoft and Facebook, is way more than what we could get in the '90s.
@@ -30,7 +30,7 @@ After the articulation disorder has been classified, the patient undergoes a wri
 
 The following picture shows an overview of the first experiments with the project. At a later stage in our project, we improved the audio pipeline by utilizing a transformer-based approach that performs Automatic Speech Recognition. This replaced the LSTM audio classification pipeline.
 
-<figure style="text-align:center"><img src="/images/posts/gp/general_diagram.png" alt="general diagram of an early phase of our system" style="max-width:800px;width:100%"><figcaption>general diagram of an early phase of our system</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/general_diagram.png" alt="general diagram of an early phase of our system" style="max-width:800px;width:100%"><figcaption>general diagram of an early phase of our system</figcaption></figure>
 
 I will focus on the audio pipelines in this blog post. The image pipeline was the work of my friend [Mostafa](https://www.linkedin.com/in/mostafa-m-mokthar-7aa2a7192/), while the questionnaire was the work of [Seif](https://www.linkedin.com/in/seif-amr-41405a27a/).
 
@@ -45,7 +45,7 @@ Both of these forms have one thing in common: their output depends on past input
 
 This is where we start using the recurrent neural network to model our data. The RNN is a type of neural network that has feedback. This is necessary to model natural language since the network's output depends on past input.
 
-<figure style="text-align:center"><img src="/images/posts/gp/rnn.png" alt="Source: https://colah.github.io/posts/2015-08-Understanding-LSTMs/" style="max-width:150px;width:100%"><figcaption>Source: https://colah.github.io/posts/2015-08-Understanding-LSTMs/</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/rnn.png" alt="Source: https://colah.github.io/posts/2015-08-Understanding-LSTMs/" style="max-width:150px;width:100%"><figcaption>Source: https://colah.github.io/posts/2015-08-Understanding-LSTMs/</figcaption></figure>
 
 This network architecture proved to be problematic when dealing with very large data sizes. This is due to the failure of the model to capture information that is far away from the current word due to the [vanishing gradient problem](https://en.wikipedia.org/wiki/Vanishing_gradient_problem).
 
@@ -80,11 +80,11 @@ I'm going to quickly go over our experiments with training an LSTM classifier fo
 We wanted a model to identify the disorder from an audio sample (an uttered word in audio form). We had no data and couldn't find any Arabic audio data of children with articulation disorders online, so we started gathering data manually. We approached local medical centers and nurseries. After dealing with a lot of trouble trying to explain the project, getting consent from parents, and setting up our equipment, we started gathering data.
 
 Tedious days of data gathering went by. Initially, we had around 2 hours of raw recordings. Then came cleaning, which was followed by labeling, which we split amongst our team. We ended up with around 15 minutes of audio data :loudly_crying_face:. This seemed so little, but we kept going anyway.
-<figure style="text-align:center"><img src="/images/posts/gp/cuties.png" alt="data gathering adventures!" style="max-width:500px;width:100%"><figcaption>data gathering adventures!</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/cuties.png" alt="data gathering adventures!" style="max-width:500px;width:100%"><figcaption>data gathering adventures!</figcaption></figure>
 
 We kept experimenting with different model hyperparameters on our dataset, but every single try showed a sign of overfitting. It became clear that we could no longer progress further with the little data that we have, and hence we started with plan B.
 
-<figure style="text-align:center"><img src="/images/posts/gp/overfit.png" alt="example of one of our training runs overfitting after 10 epochs" style="max-width:600px;width:100%"><figcaption>example of one of our training runs overfitting after 10 epochs</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/overfit.png" alt="example of one of our training runs overfitting after 10 epochs" style="max-width:600px;width:100%"><figcaption>example of one of our training runs overfitting after 10 epochs</figcaption></figure>
 
 
 ## Plan B: Transformers
@@ -93,21 +93,21 @@ I was always interested in transformers. I was initially planning to fine-tune a
 I was chatting about this Whisper fine-tuning dilemma with my friend [Mohey](https://www.linkedin.com/in/mohamed-mohey-1454ba202/) (he's the AI expert I know :brain:) when he suggested I just transcribe the audio with the Whisper model and transform my classification problem to just an audio transcription problem. This was basically the beginning of the end for my graduation project.
 
 After looking around for the hottest fine-tuned models for the Arabic language, I saw the amazing work of [ArabML](https://arbml.github.io/) in the [Whisper fine-tuning event](https://huggingface.co/whisper-event) by Hugging Face. They had fine-tuned a [model](https://huggingface.co/Zaid/whisper-large-v2-ar) that achieved a WER of 12.04, and it was on an Arabic dataset of the Egyptian dialect. That was exactly what I needed, so I started experimenting with the model through the free Hugging Face inference API. It didn't transcribe the incorrect words very accurately, most likely due to word normalization that is associated with automatic speech recognition (ASR) models, but it was something I could work with.
-<figure style="text-align:center"><img src="/images/posts/gp/arabml_leaderboard.png" alt="huggingface🤗 fine-tuning event leaderboard" style="max-width:800px;width:100%"><figcaption>huggingface🤗 fine-tuning event leaderboard</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/arabml_leaderboard.png" alt="huggingface🤗 fine-tuning event leaderboard" style="max-width:800px;width:100%"><figcaption>huggingface🤗 fine-tuning event leaderboard</figcaption></figure>
 
 I created a list of all the possible wrong words (that have articulation errors) that we could face along with the corresponding correct words, as shown in the image below.
-<figure style="text-align:center"><img src="/images/posts/gp/possible_words.png" alt="list of all the possible error words along with the corresponding correct words" style="max-width:500px;width:100%"><figcaption>list of all the possible error words along with the corresponding correct words</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/possible_words.png" alt="list of all the possible error words along with the corresponding correct words" style="max-width:500px;width:100%"><figcaption>list of all the possible error words along with the corresponding correct words</figcaption></figure>
 
 After creating this list, we just feed the transcribed text to an [algorithm](https://en.wikipedia.org/wiki/Levenshtein_distance) that can find the closest match from our words list. This process is repeated for all the uttered words, and we have a list of all the wrong words that were uttered along with their corresponding correct word. The letter difference between these two words will be the substituted letter.
-<figure style="text-align:center"><img src="/images/posts/gp/trans_model.png" alt="Block diagram of the final pipeline using ASR transformer" style="max-width:500px;width:100%"><figcaption>Block diagram of the final pipeline using ASR transformer</figcaption></figure>
-<figure style="text-align:center"><img src="/images/posts/gp/deployment.png" alt="screenshot of the frontend" style="max-width:500px;width:100%"><figcaption>screenshot of the frontend</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/trans_model.png" alt="Block diagram of the final pipeline using ASR transformer" style="max-width:500px;width:100%"><figcaption>Block diagram of the final pipeline using ASR transformer</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/deployment.png" alt="screenshot of the frontend" style="max-width:500px;width:100%"><figcaption>screenshot of the frontend</figcaption></figure>
 
 This pipeline was implemented in Python with a simple Flask frontend. You can find all the corresponding code in my GitHub repo [MAD-Whisper](https://github.com/hegzploit/MAD-Whisper).
 
 ## Special Thanks
 I would like to thank everyone who has helped me with this small research project, and especially my team for being such strong supporters during our journey. I am also grateful for their patience with my frequent tantrums throughout the past year, so a huge thanks go to both [Mostafa](https://www.linkedin.com/in/mostafa-m-mokthar-7aa2a7192/) and [Seif](https://www.linkedin.com/in/seif-amr-41405a27a/)!
 
-<figure style="text-align:center"><img src="/images/posts/gp/team.jpeg" alt="Mostafa, Me and Seif after our thesis presentation and defense. (from right to left)" style="max-width:300px;width:100%"><figcaption>Mostafa, Me and Seif after our thesis presentation and defense. (from right to left)</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/team.jpeg" alt="Mostafa, Me and Seif after our thesis presentation and defense. (from right to left)" style="max-width:300px;width:100%"><figcaption>Mostafa, Me and Seif after our thesis presentation and defense. (from right to left)</figcaption></figure>
 
 Additionally, I would love to thank [Mohey](https://www.linkedin.com/in/mohamed-mohey-1454ba202/) for being an awesome, well-rounded nerd. Credit goes to him for the crazy ASR transformer idea. I truly enjoyed our discussions and learned a lot from them.
 
@@ -115,7 +115,7 @@ Thanks to ARABML community for their astounding open-source research, and specif
 
 Finally, thanks to our project advisor, Dr. Mohamed Safy, for supporting our project and for connecting us with medical specialists whom we consulted during our project.
 
-<figure style="text-align:center"><img src="/images/posts/gp/pic_with_dr.jpeg" alt="Me with Dr. Safy" style="max-width:300px;width:100%"><figcaption>Me with Dr. Safy</figcaption></figure>
+<figure style="text-align:center"><img loading="lazy" decoding="async" src="/images/posts/gp/pic_with_dr.jpeg" alt="Me with Dr. Safy" style="max-width:300px;width:100%"><figcaption>Me with Dr. Safy</figcaption></figure>
 
 ## Bonus
 

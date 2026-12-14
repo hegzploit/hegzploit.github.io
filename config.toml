@@ -16,6 +16,9 @@ table_of_contents = "Table of contents"
 language = "language"
 site = "site"
 
+[markdown]
+lazy_async_image = true
+
 [markdown.highlighting]
 light_theme = "gruvbox-light-soft"
 dark_theme = "gruvbox-dark-hard"

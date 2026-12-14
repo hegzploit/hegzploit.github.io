@@ -135,7 +135,7 @@ Refering to the datasheet of the XOR chip and the wiring diagram, we could ident
 Here's the pinout of the chip.
 <center>
 
-<img src="./pinout.png" width="300">
+<img loading="lazy" decoding="async" src="./pinout.png" width="300">
 
 </center>
 
