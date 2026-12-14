@@ -2,25 +2,27 @@ name: github pages
 on:
   push:
     branches: [master]
+  pull_request: # build only; the deploy step below is skipped
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - uses: taiki-e/install-action@v2
         with:
-          tool: zola@0.23.4
-      - uses: actions/setup-node@v4
+          tool: zola@0.23.6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
       - uses: peaceiris/actions-gh-pages@v4
+        if: github.ref == 'refs/heads/master'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
