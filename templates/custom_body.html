@@ -1,0 +1,9 @@
+<button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
+<script>
+  document.getElementById("theme-toggle").onclick = function () {
+    var d = document.documentElement;
+    var dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    d.dataset.theme = dark ? "light" : "dark";
+    localStorage.setItem("theme", d.dataset.theme);
+  };
+</script>

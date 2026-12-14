@@ -11,7 +11,7 @@
     --blockquote-color: #7D6658;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --background-color: #292522;
       --heading-color: #ECE1D7;
       --text-color: #ECE1D7;
@@ -22,4 +22,24 @@
       --blockquote-color: #C1A78E;
     }
   }
+  :root[data-theme="dark"] {
+    --background-color: #292522;
+    --heading-color: #ECE1D7;
+    --text-color: #ECE1D7;
+    --link-color: #A3A9CE;
+    --visited-color: #CF9BC2;
+    --code-background-color: #34302C;
+    --code-color: #ECE1D7;
+    --blockquote-color: #C1A78E;
+  }
+  #theme-toggle {
+    position: fixed; top: .5em; right: .5em;
+    background: none; border: 1px solid var(--text-color); border-radius: 3px;
+    color: var(--text-color); cursor: pointer; font: inherit; padding: 0 .4em;
+  }
 </style>
+<script>
+  // apply saved choice before first paint; no saved choice = follow the OS
+  var t = localStorage.getItem("theme");
+  if (t) document.documentElement.dataset.theme = t;
+</script>
