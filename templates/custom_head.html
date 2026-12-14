@@ -32,7 +32,11 @@
     --code-color: #ECE1D7;
     --blockquote-color: #C1A78E;
   }
-  /* highlighter paints <pre> dark inline; let it show instead of the light code bg */
+  /* highlighter colors use light-dark(); drive them from the page theme (inline style needs !important) */
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  pre.giallo { color-scheme: inherit !important; }
   pre { border-radius: 3px; overflow: hidden; }
   pre code { background: transparent; color: inherit; }
   #theme-toggle {
