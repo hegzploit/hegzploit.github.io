@@ -1,6 +1,10 @@
 {
   "private": true,
-  "scripts": { "build": "zola build && node scripts/math.mjs",
-    "build:local": "zola build --base-url http://localhost:8000 && node scripts/math.mjs" },
-  "devDependencies": { "katex": "^0.16.11" }
+  "scripts": {
+    "build": "zola build && node scripts/math.mjs",
+    "build:local": "zola build --base-url http://localhost:8000 && node scripts/math.mjs"
+  },
+  "devDependencies": {
+    "katex": "^0.19.1"
+  }
 }
