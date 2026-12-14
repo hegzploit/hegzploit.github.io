@@ -32,6 +32,9 @@
     --code-color: #ECE1D7;
     --blockquote-color: #C1A78E;
   }
+  /* highlighter paints <pre> dark inline; let it show instead of the light code bg */
+  pre { border-radius: 3px; overflow: hidden; }
+  pre code { background: transparent; color: inherit; }
   #theme-toggle {
     position: fixed; top: .5em; right: .5em;
     background: none; border: 1px solid var(--text-color); border-radius: 3px;
