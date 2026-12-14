@@ -2,7 +2,7 @@
 title = "Dweeno"
 description = "A hardware challenge where we're given some serial output from a Arduino and the corresponding wiring diagram and encryption source code."
 date = 2022-05-01
-taxonomies.tags = ["pwn", "NahamCTF22"]
+taxonomies.tags = ["pwn"]
 taxonomies.categories = ["Hardware"]
 +++
 

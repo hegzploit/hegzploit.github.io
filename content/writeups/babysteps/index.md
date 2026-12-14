@@ -2,7 +2,7 @@
 title = "Babysteps"
 description = "A classic ret2shellcode with a twist, we use a gadget to execute our code off the stack. binary is 32-bit."
 date = 2022-05-01
-taxonomies.tags = ["pwn", "NahamCTF22"]
+taxonomies.tags = ["pwn"]
 +++
 
 

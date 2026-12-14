@@ -2,7 +2,7 @@
 title = "Babiersteps"
 description = "A classic ret2win challenge on a 64-bit binary, overflow RIP with win() address to get flag."
 date = 2022-05-01
-taxonomies.tags = ["pwn", "NahamCTF22"]
+taxonomies.tags = ["pwn"]
 +++
 
 ## Checksec

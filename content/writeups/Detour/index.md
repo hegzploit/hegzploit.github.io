@@ -2,7 +2,7 @@
 title = "Detour"
 description = "A write-what-where scenario that enables us to overwrite the destructor (dtor) in the relocations table with our win() function to get a shell."
 date = 2022-05-01
-taxonomies.tags = ["pwn", "NahamCTF22"]
+taxonomies.tags = ["pwn"]
 +++
 
 ## Checksec
