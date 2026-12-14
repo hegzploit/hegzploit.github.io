@@ -2,6 +2,7 @@
 title = "Low Budget Router"
 description = "A series of three challenges involving forensics, pwn and reverse engineering of a router firmware"
 date = 2023-12-03
+aliases = ["/posts/lbr/"]
 taxonomies.tags = ["hardware"]
 +++
 

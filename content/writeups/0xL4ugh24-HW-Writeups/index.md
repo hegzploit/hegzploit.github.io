@@ -2,6 +2,7 @@
 title = "0xL4ugh24 Hardware Challenges Official Writeups"
 description = "Writeups for the Side Channel Hardware Challenges I have written for the 0xL4ugh CTF in 2024."
 date = 2024-12-28
+aliases = ["/posts/0xl4ugh24-hw-writeups/"]
 taxonomies.tags = ["hardware", "SCA"]
 +++
 

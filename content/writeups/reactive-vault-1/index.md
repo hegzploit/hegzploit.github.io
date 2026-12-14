@@ -2,6 +2,7 @@
 title = "Reactive Vault 1"
 description = "A mobile challenge from the CyCTF'23 Qualification where you have to hack a react native apk"
 date = 2023-11-05
+aliases = ["/posts/reactive-vault-1/"]
 taxonomies.tags = ["CTF"]
 +++
 
